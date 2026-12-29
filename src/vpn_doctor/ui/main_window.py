@@ -29,6 +29,7 @@ from vpn_doctor.core.controller import ApplicationController
 from vpn_doctor.i18n import N_, _, ngettext
 from vpn_doctor.models.status import VPNConnectionState
 from vpn_doctor.services.theme_service import BUILTIN_ASSET_DIR
+from vpn_doctor.ui.tray import MenuItem, TrayIcon
 from vpn_doctor.ui.view_models import (
     ConnectionStatusViewModel,
     ConnectionTimer,
@@ -45,6 +46,12 @@ STATE_CSS_CLASSES = ("vd-success", "vd-warning", "vd-error", "vd-neutral")
 DEFAULT_TITLE = "VPN Doctor"
 DEFAULT_TAGLINE = N_("Diagnose. Connect. Protect.")
 APP_ID = "io.github.vpndoctor.VPNDoctor"
+# Directly in its folder: trays look it up in an isolated icon theme, where a
+# hicolor tree without index.theme is ignored.
+TRAY_ICON_DIR = BUILTIN_ASSET_DIR / "tray"
+TRAY_ICON = "vpn-doctor-symbolic"
+# Status refreshes skipped while the window is hidden: one every 5 seconds is enough.
+HIDDEN_REFRESH_DIVIDER = 10
 BOOT_LINE_MS = 220
 BOOT_HOLD_MS = 500
 # States that end in CONNECTED when the user (or autoconnect) starts a tunnel.
@@ -346,6 +353,8 @@ def run_ui() -> int:
 
         def ask_prompt(self, prompt: str) -> None:
             """Ask the user to answer a backend prompt, e.g. a two-factor token."""
+            if self.window.in_background:
+                self.window.show_window()
 
             def on_answer(answer: str | None, remember: bool) -> None:
                 if answer is None:
@@ -479,6 +488,18 @@ def run_ui() -> int:
             self.conflicts = []
             self.checking_conflicts = False
             self.indicator_icons = {}
+            self.in_background = False
+            self.hidden_ticks = 0
+            self.close_dialog: Adw.AlertDialog | None = None
+            self.disconnecting = False
+            self.tray = TrayIcon(
+                item_id="vpn-doctor",
+                title="VPN Doctor",
+                icon_name=TRAY_ICON,
+                icon_theme_path=str(TRAY_ICON_DIR),
+                on_activate=self.show_window,
+            )
+            self.connect("close-request", self.on_close_request)
 
             Gtk.IconTheme.get_for_display(self.get_display()).add_search_path(
                 str(BUILTIN_ASSET_DIR / "icons")
@@ -612,6 +633,119 @@ def run_ui() -> int:
             if panel.state == VPNConnectionState.DISCONNECTED:
                 panel.append_log(_("Connecting automatically (Preferences)"))
                 panel.on_connect_clicked(None)
+
+        # -- closing and tray -------------------------------------------------------
+
+        def on_close_request(self, _window) -> bool:
+            """Closing with active connections: tray, or disconnect and quit."""
+            if self.disconnecting or self.close_dialog is not None:
+                return True
+            active = controller.active_connections()
+            if not active:
+                return False
+            self.ask_close([profile.name for profile in active])
+            return True
+
+        def ask_close(self, names: list[str]) -> None:
+            body = ngettext(
+                "{names} is still active.", "{names} are still active.", len(names)
+            ).format(names=", ".join(names))
+            if self.tray.available:
+                keep = _("Reduce to the tray")
+            else:
+                keep = _("Keep in the background")
+                body += "\n\n" + _(
+                    "This desktop shows no tray icons. Start VPN Doctor again to get its window back."
+                )
+            dialog = Adw.AlertDialog(heading=_("Close VPN Doctor?"), body=body)
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("quit", _("Disconnect and quit"))
+            dialog.add_response("keep", keep)
+            dialog.set_response_appearance("quit", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_response_appearance("keep", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("keep")
+            dialog.set_close_response("cancel")
+            self.close_dialog = dialog
+
+            def on_response(_dialog, response: str) -> None:
+                self.close_dialog = None
+                if response == "keep":
+                    self.hide_window()
+                elif response == "quit":
+                    self.disconnect_and_quit()
+
+            dialog.connect("response", on_response)
+            dialog.present(self)
+
+        def hide_window(self) -> None:
+            self.in_background = True
+            self.hidden_ticks = 0
+            self.update_tray()
+            self.tray.show()
+            self.set_visible(False)
+
+        def show_window(self, activation_token: str | None = None) -> None:
+            """Bring the window back from the tray, or to the front."""
+            self.in_background = False
+            self.tray.hide()
+            if activation_token:
+                self.set_startup_id(activation_token)
+            self.present()
+
+        def update_tray(self) -> None:
+            # Not the tabs: a closed tab does not stop its connection.
+            names = [profile.name for profile in controller.active_connections()]
+            status = [_("Active: {name}").format(name=name) for name in names]
+            status = status or [_("No active connection")]
+            self.tray.update(
+                "\n".join(status),
+                [
+                    *(MenuItem(line) for line in status),
+                    MenuItem(),
+                    MenuItem(
+                        _("Open VPN Doctor"), lambda: self.show_window(self.tray.take_token())
+                    ),
+                    MenuItem(
+                        _("Disconnect and quit") if names else _("Quit"), self.disconnect_and_quit
+                    ),
+                ],
+            )
+
+        def disconnect_and_quit(self) -> None:
+            if self.disconnecting:
+                return
+            self.disconnecting = True
+            self.set_sensitive(False)
+
+            def done(result) -> None:
+                self.disconnecting = False
+                self.set_sensitive(True)
+                if isinstance(result, Exception):
+                    self.ask_quit_anyway(str(result))
+                elif result:
+                    self.ask_quit_anyway(", ".join(profile.name for profile in result))
+                else:
+                    self.quit()
+
+            run_in_background(controller.stop_active_connections, done)
+
+        def ask_quit_anyway(self, details: str) -> None:
+            self.show_window()
+            dialog = Adw.AlertDialog(
+                heading=_("Some connections could not be stopped"), body=details
+            )
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("quit", _("Quit anyway"))
+            dialog.set_response_appearance("quit", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_close_response("cancel")
+            dialog.connect(
+                "response", lambda _dialog, response: self.quit() if response == "quit" else None
+            )
+            dialog.present(self)
+
+        def quit(self) -> None:
+            self.tray.hide()
+            self.get_application().quit()
 
         # -- NetworkManager editor ------------------------------------------------
 
@@ -848,6 +982,10 @@ def run_ui() -> int:
             return True  # handled here
 
         def refresh_tabs(self) -> bool:
+            if self.in_background:
+                self.hidden_ticks += 1
+                if self.hidden_ticks % HIDDEN_REFRESH_DIVIDER:
+                    return GLib.SOURCE_CONTINUE
             for panel in self.panels():
                 panel.refresh()
                 page = self.tab_view.get_page(panel)
@@ -856,6 +994,8 @@ def run_ui() -> int:
                 page.set_loading(
                     panel.state in {VPNConnectionState.CONNECTING, VPNConnectionState.AUTHENTICATING}
                 )
+            if self.in_background:
+                self.update_tray()
             return GLib.SOURCE_CONTINUE
 
         def tab_indicator(self, state):
@@ -877,7 +1017,7 @@ def run_ui() -> int:
         # -- conflicts -----------------------------------------------------------
 
         def check_conflicts(self) -> bool:
-            if not self.checking_conflicts:
+            if not self.in_background and not self.checking_conflicts:
                 self.checking_conflicts = True
 
                 def done(result) -> None:
@@ -1019,8 +1159,12 @@ def run_ui() -> int:
             super().__init__(application_id="io.github.vpndoctor.VPNDoctor")
 
         def do_activate(self) -> None:
-            window = VPNDoctorWindow(self)
-            window.present()
+            # Started again: bring back the window, possibly hidden in the tray.
+            windows = [w for w in self.get_windows() if isinstance(w, VPNDoctorWindow)]
+            if windows:
+                windows[0].show_window()
+            else:
+                VPNDoctorWindow(self).present()
 
         def do_shutdown(self) -> None:
             controller.stop_unmanaged_connections()

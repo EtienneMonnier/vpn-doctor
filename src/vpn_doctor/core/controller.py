@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import shlex
 import shutil
 import sys
@@ -11,7 +12,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from vpn_doctor import __version__
-from vpn_doctor.backend.errors import BackendProcessError
+from vpn_doctor.backend.errors import BackendError, BackendProcessError
 from vpn_doctor.backend.manager import BackendManager
 from vpn_doctor.backend.networkmanager import NetworkManagerBackend
 from vpn_doctor.backend.openfortivpn import OpenFortiVPNBackend
@@ -45,7 +46,16 @@ from vpn_doctor.services.secret_service import (
 from vpn_doctor.services.settings_service import SettingsService
 from vpn_doctor.services.theme_service import Theme, ThemeService
 
+LOGGER = logging.getLogger(__name__)
+
 UDP_VPN_TYPES = {"wireguard", "openvpn"}
+# A tunnel that is up or on its way up: closing VPN Doctor asks about it.
+ACTIVE_STATES = {
+    VPNConnectionState.CONNECTING,
+    VPNConnectionState.AUTHENTICATING,
+    VPNConnectionState.NEGOTIATING,
+    VPNConnectionState.CONNECTED,
+}
 
 
 class ApplicationController:
@@ -71,6 +81,8 @@ class ApplicationController:
         self.selected_profile_name: str | None = self.default_connection_name()
         self._profile_cache: list[VPNProfile] | None = None
         self._json_output = False
+        # Profiles of profiles.json share one openfortivpn process: the last one started.
+        self._direct_profile: VPNProfile | None = None
 
     # Public API used by the GTK UI. The UI never talks to backends directly.
 
@@ -235,6 +247,8 @@ class ApplicationController:
             on_log=on_log,
             prompt_handler=self._keyring_answerer(profile),
         )
+        if profile.nm_uuid is None:
+            self._direct_profile = profile
 
     def answer_prompt(
         self,
@@ -296,18 +310,38 @@ class ApplicationController:
 
         return answer
 
-    def stop_unmanaged_connections(self) -> None:
-        """Stop tunnels VPN Doctor runs itself, e.g. when the UI closes.
+    def _direct_session_profile(self) -> VPNProfile | None:
+        """The profile that owns the openfortivpn process, if there can be one."""
+        return self._direct_profile or next((p for p in self.profiles() if p.nm_uuid is None), None)
 
-        NetworkManager connections are left alone: NetworkManager owns them
-        and they normally outlive the window, like in GNOME Settings.
+    def active_connections(self) -> list[VPNProfile]:
+        """Connections that are up or being established, whoever started them."""
+        candidates = [profile for profile in self.profiles() if profile.nm_uuid is not None]
+        direct = self._direct_session_profile()
+        if direct is not None:
+            candidates.append(direct)
+        return [p for p in candidates if self.backend_manager.status(p).state in ACTIVE_STATES]
+
+    def stop_active_connections(self) -> list[VPNProfile]:
+        """Stop every active connection; return those that are still active."""
+        for profile in self.active_connections():
+            try:
+                self.backend_manager.disconnect(profile)
+            except (BackendError, OSError):
+                LOGGER.exception("Could not stop a connection")
+        return self.active_connections()
+
+    def stop_unmanaged_connections(self) -> None:
+        """Stop the tunnel VPN Doctor runs itself: it cannot outlive the application.
+
+        Last resort at shutdown, e.g. when the session ends. NetworkManager
+        connections are left alone here: closing the window asks about them.
         """
-        # Profiles of profiles.json share one openfortivpn process.
-        unmanaged = next((p for p in self.profiles() if p.nm_uuid is None), None)
-        if unmanaged is None:
+        direct = self._direct_session_profile()
+        if direct is None:
             return
-        if self.backend_manager.status(unmanaged).state != VPNConnectionState.DISCONNECTED:
-            self.backend_manager.disconnect(unmanaged)
+        if self.backend_manager.status(direct).state != VPNConnectionState.DISCONNECTED:
+            self.backend_manager.disconnect(direct)
 
     def stop_connection(self, profile: VPNProfile | None = None) -> None:
         self.backend_manager.disconnect(profile or self.default_profile())

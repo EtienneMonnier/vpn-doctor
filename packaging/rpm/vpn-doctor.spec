@@ -1,6 +1,5 @@
 # rpmbuild --with wasteland: Wasteland Terminal skin by default and a terminal
-# app icon, built from a local image that is not part of the repository
-# (packaging/rpm/build.sh --wasteland).
+# app icon (packaging/rpm/build.sh --wasteland).
 %bcond wasteland 0
 
 Name:           vpn-doctor
@@ -81,6 +80,9 @@ for size in 16 24 32 48 64 128 256 512; do
         src/vpn_doctor/ui/assets/icons/hicolor/${size}x${size}/apps/io.github.vpndoctor.VPNDoctor.png \
         %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/io.github.vpndoctor.VPNDoctor.png
 done
+install -Dpm 0644 \
+    src/vpn_doctor/ui/assets/tray/vpn-doctor-symbolic.svg \
+    %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps/io.github.vpndoctor.VPNDoctor-symbolic.svg
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.vpndoctor.VPNDoctor.desktop
@@ -100,6 +102,7 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/io.github.vpndoctor.V
 %{_datadir}/applications/io.github.vpndoctor.VPNDoctor.desktop
 %{_metainfodir}/io.github.vpndoctor.VPNDoctor.metainfo.xml
 %{_datadir}/icons/hicolor/*/apps/io.github.vpndoctor.VPNDoctor.png
+%{_datadir}/icons/hicolor/symbolic/apps/io.github.vpndoctor.VPNDoctor-symbolic.svg
 
 %changelog
 * Tue Nov 10 2026 Etienne Monnier <128474711+EtienneMonnier@users.noreply.github.com> - 0.3.0-1

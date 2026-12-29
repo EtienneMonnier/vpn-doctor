@@ -46,5 +46,5 @@ htmlcov/
 *.bak
 *.orig
 
-# Local artwork that must not be published (see packaging/rpm/build.sh)
+# Old local artwork that must not be published
 assets/icons/vpn-doctor-terminal.png

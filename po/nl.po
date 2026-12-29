@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: vpn-doctor 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/EtienneMonnier/vpn-doctor/issues\n"
-"POT-Creation-Date: 2026-11-10 11:38+0100\n"
+"POT-Creation-Date: 2026-11-10 11:53+0100\n"
 "PO-Revision-Date: 2026-10-30 12:28+0100\n"
 "Last-Translator: Claude (AI-assisted)\n"
 "Language-Team: Dutch\n"
@@ -98,8 +98,8 @@ msgid "Asking NetworkManager"
 msgstr "NetworkManager raadplegen"
 
 #: src/vpn_doctor/backend/networkmanager.py:292
-#: src/vpn_doctor/core/controller.py:649 src/vpn_doctor/ui/main_window.py:184
-#: src/vpn_doctor/ui/main_window.py:451 src/vpn_doctor/ui/view_models.py:81
+#: src/vpn_doctor/core/controller.py:683 src/vpn_doctor/ui/main_window.py:188
+#: src/vpn_doctor/ui/main_window.py:457 src/vpn_doctor/ui/view_models.py:81
 msgid "Disconnected"
 msgstr "Verbinding verbroken"
 
@@ -200,99 +200,99 @@ msgstr "Er draait al een backendproces"
 msgid "The backend process does not accept input"
 msgstr "Het backendproces accepteert geen invoer"
 
-#: src/vpn_doctor/core/controller.py:96
+#: src/vpn_doctor/core/controller.py:108
 #, python-brace-format
 msgid "Unknown profile: {name}"
 msgstr "Onbekend profiel: {name}"
 
-#: src/vpn_doctor/core/controller.py:200
+#: src/vpn_doctor/core/controller.py:212
 msgid "Gateway latency"
 msgstr "Latentie van de gateway"
 
-#: src/vpn_doctor/core/controller.py:205
+#: src/vpn_doctor/core/controller.py:217
 msgid "Tunnel latency"
 msgstr "Latentie van de tunnel"
 
-#: src/vpn_doctor/core/controller.py:316
+#: src/vpn_doctor/core/controller.py:350
 msgid "Print one JSON object instead of text (for scripts and agents)"
 msgstr "Eén JSON-object afdrukken in plaats van tekst (voor scripts en agents)"
 
-#: src/vpn_doctor/core/controller.py:318
+#: src/vpn_doctor/core/controller.py:352
 msgid "Show VPN Doctor version"
 msgstr "Versie van VPN Doctor tonen"
 
-#: src/vpn_doctor/core/controller.py:331
+#: src/vpn_doctor/core/controller.py:365
 msgid "Profile or NetworkManager connection name (default: the first one)"
 msgstr "Naam van profiel of NetworkManager-verbinding (standaard: de eerste)"
 
-#: src/vpn_doctor/core/controller.py:334
+#: src/vpn_doctor/core/controller.py:368
 msgid "Run basic diagnostics"
 msgstr "Basisdiagnose uitvoeren"
 
-#: src/vpn_doctor/core/controller.py:335
+#: src/vpn_doctor/core/controller.py:369
 msgid "List VPN connections and profiles"
 msgstr "VPN-verbindingen en profielen tonen"
 
-#: src/vpn_doctor/core/controller.py:336
+#: src/vpn_doctor/core/controller.py:370
 msgid "Show connection status"
 msgstr "Verbindingsstatus tonen"
 
-#: src/vpn_doctor/core/controller.py:337
+#: src/vpn_doctor/core/controller.py:371
 msgid "Launch the experimental GTK UI"
 msgstr "De experimentele GTK-interface starten"
 
-#: src/vpn_doctor/core/controller.py:341
+#: src/vpn_doctor/core/controller.py:375
 msgid "Connect a profile"
 msgstr "Een profiel verbinden"
 
-#: src/vpn_doctor/core/controller.py:347
+#: src/vpn_doctor/core/controller.py:381
 msgid "Print the backend command without starting a VPN process"
 msgstr "De backendopdracht afdrukken zonder een VPN-proces te starten"
 
-#: src/vpn_doctor/core/controller.py:352
+#: src/vpn_doctor/core/controller.py:386
 msgid "Wait until the backend reports connected, failed or timeout"
 msgstr "Wachten tot de backend verbonden, mislukt of time-out meldt"
 
-#: src/vpn_doctor/core/controller.py:358
+#: src/vpn_doctor/core/controller.py:392
 msgid "Maximum wait time in seconds when --wait is used"
 msgstr "Maximale wachttijd in seconden bij gebruik van --wait"
 
-#: src/vpn_doctor/core/controller.py:363
+#: src/vpn_doctor/core/controller.py:397
 msgid "Disconnect the active VPN session"
 msgstr "De actieve VPN-sessie verbreken"
 
-#: src/vpn_doctor/core/controller.py:369
+#: src/vpn_doctor/core/controller.py:403
 msgid "List the gateways approved on this computer"
 msgstr "De op deze computer goedgekeurde gateways tonen"
 
-#: src/vpn_doctor/core/controller.py:374
+#: src/vpn_doctor/core/controller.py:408
 msgid "Approve the gateway of a profile (administrator password)"
 msgstr "De gateway van een profiel goedkeuren (beheerderswachtwoord)"
 
-#: src/vpn_doctor/core/controller.py:379
+#: src/vpn_doctor/core/controller.py:413
 msgid "Revoke an approved gateway (administrator password)"
 msgstr "Een goedgekeurde gateway intrekken (beheerderswachtwoord)"
 
-#: src/vpn_doctor/core/controller.py:386
+#: src/vpn_doctor/core/controller.py:420
 msgid ""
 "Detect route and DNS conflicts between active VPNs and the local network"
 msgstr ""
 "Route- en DNS-conflicten tussen actieve VPN's en het lokale netwerk opsporen"
 
-#: src/vpn_doctor/core/controller.py:392
+#: src/vpn_doctor/core/controller.py:426
 msgid "Remove the secrets remembered in the keyring for a profile"
 msgstr "De in de sleutelbos onthouden geheimen van een profiel verwijderen"
 
-#: src/vpn_doctor/core/controller.py:398
+#: src/vpn_doctor/core/controller.py:432
 msgid "Diagnose a Remote Desktop server reached through the VPN"
 msgstr ""
 "Een Extern bureaublad-server diagnosticeren die via de VPN bereikt wordt"
 
-#: src/vpn_doctor/core/controller.py:401
+#: src/vpn_doctor/core/controller.py:435
 msgid "RDP server name or address"
 msgstr "Naam of adres van de RDP-server"
 
-#: src/vpn_doctor/core/controller.py:407
+#: src/vpn_doctor/core/controller.py:441
 msgid ""
 "FreeRDP/Remmina log to explain, '-' for stdin (e.g. journalctl --user -b -o "
 "cat | vpn-doctor rdp HOST --log -)"
@@ -300,95 +300,95 @@ msgstr ""
 "FreeRDP/Remmina-logboek om te verklaren, '-' voor stdin (bijv. journalctl --"
 "user -b -o cat | vpn-doctor rdp HOST --log -)"
 
-#: src/vpn_doctor/core/controller.py:414
+#: src/vpn_doctor/core/controller.py:448
 msgid "Check an OpenVPN file (.ovpn) before importing it into NetworkManager"
 msgstr ""
 "Controleer een OpenVPN-bestand (.ovpn) voordat u het in NetworkManager "
 "importeert"
 
 #
-#: src/vpn_doctor/core/controller.py:417
+#: src/vpn_doctor/core/controller.py:451
 msgid "OpenVPN configuration file"
 msgstr "OpenVPN-configuratiebestand"
 
-#: src/vpn_doctor/core/controller.py:460
+#: src/vpn_doctor/core/controller.py:494
 msgid "Expected HOST:PORT"
 msgstr "Verwacht HOST:PORT"
 
-#: src/vpn_doctor/core/controller.py:469
+#: src/vpn_doctor/core/controller.py:503
 msgid "The keyring is not reachable: install PyGObject and libsecret."
 msgstr "De sleutelbos is niet bereikbaar: installeer PyGObject en libsecret."
 
-#: src/vpn_doctor/core/controller.py:471
+#: src/vpn_doctor/core/controller.py:505
 #, python-brace-format
 msgid "Secrets forgotten for {name}"
 msgstr "Geheimen vergeten voor {name}"
 
-#: src/vpn_doctor/core/controller.py:495 src/vpn_doctor/ui/main_window.py:906
+#: src/vpn_doctor/core/controller.py:529 src/vpn_doctor/ui/main_window.py:1043
 msgid "Network conflicts"
 msgstr "Netwerkconflicten"
 
-#: src/vpn_doctor/core/controller.py:499
+#: src/vpn_doctor/core/controller.py:533
 msgid "No conflict between active VPNs and the local network."
 msgstr "Geen conflict tussen actieve VPN's en het lokale netwerk."
 
-#: src/vpn_doctor/core/controller.py:515 src/vpn_doctor/core/controller.py:541
+#: src/vpn_doctor/core/controller.py:549 src/vpn_doctor/core/controller.py:575
 #, python-brace-format
 msgid "Cannot read {path}: {error}"
 msgstr "Kan {path} niet lezen: {error}"
 
-#: src/vpn_doctor/core/controller.py:516
+#: src/vpn_doctor/core/controller.py:550
 msgid "RDP client log analysis"
 msgstr "Analyse van het RDP-cliëntlogboek"
 
-#: src/vpn_doctor/core/controller.py:543
+#: src/vpn_doctor/core/controller.py:577
 msgid "OpenVPN file check"
 msgstr "Controle van OpenVPN-bestand"
 
-#: src/vpn_doctor/core/controller.py:555
+#: src/vpn_doctor/core/controller.py:589
 #: src/vpn_doctor/diagnostics/ovpn_check.py:228
 msgid "Import"
 msgstr "Importeren"
 
-#: src/vpn_doctor/core/controller.py:558 src/vpn_doctor/core/controller.py:682
-#: src/vpn_doctor/core/controller.py:690 src/vpn_doctor/ui/main_window.py:330
-#: src/vpn_doctor/ui/main_window.py:467
+#: src/vpn_doctor/core/controller.py:592 src/vpn_doctor/core/controller.py:716
+#: src/vpn_doctor/core/controller.py:724 src/vpn_doctor/ui/main_window.py:334
+#: src/vpn_doctor/ui/main_window.py:473
 #, python-brace-format
 msgid "Suggestion: {text}"
 msgstr "Suggestie: {text}"
 
-#: src/vpn_doctor/core/controller.py:561
+#: src/vpn_doctor/core/controller.py:595
 #, python-brace-format
 msgid "Import it with: nmcli connection import type openvpn file {file}"
 msgstr "Importeer het met: nmcli connection import type openvpn file {file}"
 
-#: src/vpn_doctor/core/controller.py:574
+#: src/vpn_doctor/core/controller.py:608
 #, python-brace-format
 msgid "- {name} ({vpn_type} via NetworkManager)"
 msgstr "- {name} ({vpn_type} via NetworkManager)"
 
-#: src/vpn_doctor/core/controller.py:604
+#: src/vpn_doctor/core/controller.py:638
 msgid "The privileged helper is not installed: gateways need no approval."
 msgstr ""
 "De bevoorrechte hulpdienst is niet geïnstalleerd: gateways hoeven niet "
 "goedgekeurd te worden."
 
-#: src/vpn_doctor/core/controller.py:606 src/vpn_doctor/ui/main_window.py:401
-#: src/vpn_doctor/ui/main_window.py:736
+#: src/vpn_doctor/core/controller.py:640 src/vpn_doctor/ui/main_window.py:407
+#: src/vpn_doctor/ui/main_window.py:867
 msgid "system CA"
 msgstr "systeem-CA"
 
-#: src/vpn_doctor/core/controller.py:607
+#: src/vpn_doctor/core/controller.py:641
 #, python-brace-format
 msgid "- {gateway} (certificate: {pin})"
 msgstr "- {gateway} (certificaat: {pin})"
 
-#: src/vpn_doctor/core/controller.py:631
+#: src/vpn_doctor/core/controller.py:665
 #, python-brace-format
 msgid "Backend process error: {error}"
 msgstr "Fout in backendproces: {error}"
 
-#: src/vpn_doctor/core/controller.py:644
+#: src/vpn_doctor/core/controller.py:678
 msgid "Connection started"
 msgstr "Verbinding gestart"
 
@@ -1629,14 +1629,21 @@ msgid ""
 "The server certificate is valid, but it is not the one the connection "
 "expects: it lacks the \"server\" usage (`remote-cert-tls server`) or has "
 "another name (`verify-x509-name`)."
-msgstr "Het servercertificaat is geldig, maar het is niet het certificaat dat de verbinding verwacht: het mist het gebruik \"server\" (`remote-cert-tls server`) of heeft een andere naam (`verify-x509-name`)."
+msgstr ""
+"Het servercertificaat is geldig, maar het is niet het certificaat dat de "
+"verbinding verwacht: het mist het gebruik \"server\" (`remote-cert-tls "
+"server`) of heeft een andere naam (`verify-x509-name`)."
 
 #: src/vpn_doctor/diagnostics/vpn_plugins.py:159
 msgid ""
 "If the server is the right one, its certificate was made without the server "
 "usage: ask the VPN administrator to reissue it. Meanwhile, removing the "
 "check from the connection settings makes it connect, but less safely."
-msgstr "Als de server de juiste is, is het certificaat gemaakt zonder het servergebruik: vraag de VPN-beheerder het opnieuw uit te geven. Tot dan kunt u verbinden door deze controle uit de verbindingsinstellingen te verwijderen, maar dat is minder veilig."
+msgstr ""
+"Als de server de juiste is, is het certificaat gemaakt zonder het "
+"servergebruik: vraag de VPN-beheerder het opnieuw uit te geven. Tot dan kunt "
+"u verbinden door deze controle uit de verbindingsinstellingen te "
+"verwijderen, maar dat is minder veilig."
 
 #: src/vpn_doctor/diagnostics/vpn_plugins.py:169
 msgid ""
@@ -1807,111 +1814,112 @@ msgstr ""
 "Profiel \"{name}\" bevat een geheim. Wachtwoorden mogen niet in "
 "profielbestanden worden opgeslagen."
 
-#: src/vpn_doctor/ui/main_window.py:46
+#: src/vpn_doctor/ui/main_window.py:47
 msgid "Diagnose. Connect. Protect."
 msgstr "Diagnosticeren. Verbinden. Beschermen."
 
-#: src/vpn_doctor/ui/main_window.py:125
+#: src/vpn_doctor/ui/main_window.py:129
 msgid "Remember in the keyring"
 msgstr "Onthouden in de sleutelbos"
 
-#: src/vpn_doctor/ui/main_window.py:131 src/vpn_doctor/ui/main_window.py:410
+#: src/vpn_doctor/ui/main_window.py:135 src/vpn_doctor/ui/main_window.py:416
+#: src/vpn_doctor/ui/main_window.py:658 src/vpn_doctor/ui/main_window.py:734
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: src/vpn_doctor/ui/main_window.py:176
+#: src/vpn_doctor/ui/main_window.py:180
 msgid "■ STATUS"
 msgstr "■ STATUS"
 
-#: src/vpn_doctor/ui/main_window.py:200
+#: src/vpn_doctor/ui/main_window.py:204
 msgid "■ CONNECTION"
 msgstr "■ VERBINDING"
 
-#: src/vpn_doctor/ui/main_window.py:206
+#: src/vpn_doctor/ui/main_window.py:210
 msgid "Settings…"
 msgstr "Instellingen…"
 
-#: src/vpn_doctor/ui/main_window.py:209
+#: src/vpn_doctor/ui/main_window.py:213
 msgid "Edit this connection in NetworkManager"
 msgstr "Deze verbinding bewerken in NetworkManager"
 
-#: src/vpn_doctor/ui/main_window.py:217
+#: src/vpn_doctor/ui/main_window.py:221
 msgid "TYPE"
 msgstr "TYPE"
 
-#: src/vpn_doctor/ui/main_window.py:218
+#: src/vpn_doctor/ui/main_window.py:222
 msgid "GATEWAY"
 msgstr "GATEWAY"
 
-#: src/vpn_doctor/ui/main_window.py:219
+#: src/vpn_doctor/ui/main_window.py:223
 msgid "MANAGED BY"
 msgstr "BEHEERD DOOR"
 
-#: src/vpn_doctor/ui/main_window.py:231 src/vpn_doctor/ui/main_window.py:393
+#: src/vpn_doctor/ui/main_window.py:235 src/vpn_doctor/ui/main_window.py:399
 msgid "Connect"
 msgstr "Verbinden"
 
-#: src/vpn_doctor/ui/main_window.py:236
+#: src/vpn_doctor/ui/main_window.py:240
 msgid "Disconnect"
 msgstr "Verbreken"
 
-#: src/vpn_doctor/ui/main_window.py:240
+#: src/vpn_doctor/ui/main_window.py:244
 msgid "Diagnose"
 msgstr "Diagnosticeren"
 
-#: src/vpn_doctor/ui/main_window.py:252
+#: src/vpn_doctor/ui/main_window.py:256
 msgid "■ LOG"
 msgstr "■ LOG"
 
-#: src/vpn_doctor/ui/main_window.py:291
+#: src/vpn_doctor/ui/main_window.py:295
 #, python-brace-format
 msgid "{name} was already connected before VPN Doctor started"
 msgstr "{name} was al verbonden voordat VPN Doctor startte"
 
-#: src/vpn_doctor/ui/main_window.py:321
+#: src/vpn_doctor/ui/main_window.py:325
 msgid "Measuring latency…"
 msgstr "Latentie meten…"
 
-#: src/vpn_doctor/ui/main_window.py:325
+#: src/vpn_doctor/ui/main_window.py:329
 #, python-brace-format
 msgid "Latency measure failed: {error}"
 msgstr "Latentiemeting mislukt: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:357
+#: src/vpn_doctor/ui/main_window.py:363
 #, python-brace-format
 msgid "Could not send the answer: {error}"
 msgstr "Kon het antwoord niet versturen: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:362
+#: src/vpn_doctor/ui/main_window.py:368
 #, python-brace-format
 msgid "{name} asks for more information"
 msgstr "{name} vraagt om meer informatie"
 
-#: src/vpn_doctor/ui/main_window.py:364
+#: src/vpn_doctor/ui/main_window.py:370
 msgid "Send"
 msgstr "Versturen"
 
-#: src/vpn_doctor/ui/main_window.py:381
+#: src/vpn_doctor/ui/main_window.py:387
 msgid "Using the password remembered in the keyring"
 msgstr "Het in de sleutelbos onthouden wachtwoord wordt gebruikt"
 
-#: src/vpn_doctor/ui/main_window.py:391
+#: src/vpn_doctor/ui/main_window.py:397
 #, python-brace-format
 msgid "VPN password for {name}"
 msgstr "VPN-wachtwoord voor {name}"
 
-#: src/vpn_doctor/ui/main_window.py:392
+#: src/vpn_doctor/ui/main_window.py:398
 msgid ""
 "The password is sent to openfortivpn through stdin, never written to a file."
 msgstr ""
 "Het wachtwoord wordt via stdin naar openfortivpn gestuurd en nooit naar een "
 "bestand geschreven."
 
-#: src/vpn_doctor/ui/main_window.py:403
+#: src/vpn_doctor/ui/main_window.py:409
 msgid "Approve this VPN gateway?"
 msgstr "Deze VPN-gateway goedkeuren?"
 
-#: src/vpn_doctor/ui/main_window.py:405
+#: src/vpn_doctor/ui/main_window.py:411
 #, python-brace-format
 msgid ""
 "{gateway}\n"
@@ -1928,114 +1936,170 @@ msgstr ""
 "deze computer er verbinding mee zonder beheerderswachtwoord, en weigert VPN "
 "Doctor elke andere gateway of elk ander certificaat."
 
-#: src/vpn_doctor/ui/main_window.py:411
+#: src/vpn_doctor/ui/main_window.py:417
 msgid "Approve"
 msgstr "Goedkeuren"
 
-#: src/vpn_doctor/ui/main_window.py:418
+#: src/vpn_doctor/ui/main_window.py:424
 #, python-brace-format
 msgid "Approving {gateway}…"
 msgstr "{gateway} wordt goedgekeurd…"
 
-#: src/vpn_doctor/ui/main_window.py:432
+#: src/vpn_doctor/ui/main_window.py:438
 #, python-brace-format
 msgid "Connecting {name}…"
 msgstr "Verbinden met {name}…"
 
-#: src/vpn_doctor/ui/main_window.py:441
+#: src/vpn_doctor/ui/main_window.py:447
 #, python-brace-format
 msgid "Could not start the VPN backend: {error}"
 msgstr "Kon de VPN-backend niet starten: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:445
+#: src/vpn_doctor/ui/main_window.py:451
 msgid "Stopping connection…"
 msgstr "Verbinding wordt verbroken…"
 
-#: src/vpn_doctor/ui/main_window.py:449
+#: src/vpn_doctor/ui/main_window.py:455
 #, python-brace-format
 msgid "Disconnect failed: {error}"
 msgstr "Verbreken mislukt: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:456
+#: src/vpn_doctor/ui/main_window.py:462
 msgid "Running diagnostics…"
 msgstr "Diagnose wordt uitgevoerd…"
 
-#: src/vpn_doctor/ui/main_window.py:460
+#: src/vpn_doctor/ui/main_window.py:466
 #, python-brace-format
 msgid "Diagnostics failed: {error}"
 msgstr "Diagnose mislukt: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:515
+#: src/vpn_doctor/ui/main_window.py:533
 msgid "Show"
 msgstr "Tonen"
 
-#: src/vpn_doctor/ui/main_window.py:528
+#: src/vpn_doctor/ui/main_window.py:546
 msgid "New or reload connections"
 msgstr "Nieuwe verbinding of herladen"
 
-#: src/vpn_doctor/ui/main_window.py:565
+#: src/vpn_doctor/ui/main_window.py:583
 msgid "Click or press a key to skip"
 msgstr "Klik of druk op een toets om over te slaan"
 
-#: src/vpn_doctor/ui/main_window.py:613
+#: src/vpn_doctor/ui/main_window.py:631
 msgid "Connecting automatically (Preferences)"
 msgstr "Automatisch verbinden (Voorkeuren)"
 
-#: src/vpn_doctor/ui/main_window.py:624
+#: src/vpn_doctor/ui/main_window.py:648
+#, python-brace-format
+msgid "{names} is still active."
+msgid_plural "{names} are still active."
+msgstr[0] "{names} is nog actief."
+msgstr[1] "{names} zijn nog actief."
+
+#: src/vpn_doctor/ui/main_window.py:651
+msgid "Reduce to the tray"
+msgstr "Naar het systeemvak minimaliseren"
+
+#: src/vpn_doctor/ui/main_window.py:653
+msgid "Keep in the background"
+msgstr "Op de achtergrond houden"
+
+#: src/vpn_doctor/ui/main_window.py:655
+msgid ""
+"This desktop shows no tray icons. Start VPN Doctor again to get its window "
+"back."
+msgstr ""
+"Deze werkomgeving toont geen systeemvakpictogrammen. Start VPN Doctor "
+"opnieuw om het venster terug te krijgen."
+
+#: src/vpn_doctor/ui/main_window.py:657
+msgid "Close VPN Doctor?"
+msgstr "VPN Doctor sluiten?"
+
+#: src/vpn_doctor/ui/main_window.py:659 src/vpn_doctor/ui/main_window.py:706
+msgid "Disconnect and quit"
+msgstr "Verbreken en afsluiten"
+
+#: src/vpn_doctor/ui/main_window.py:695
+#, python-brace-format
+msgid "Active: {name}"
+msgstr "Actief: {name}"
+
+#: src/vpn_doctor/ui/main_window.py:696
+msgid "No active connection"
+msgstr "Geen actieve verbinding"
+
+#: src/vpn_doctor/ui/main_window.py:703
+msgid "Open VPN Doctor"
+msgstr "VPN Doctor openen"
+
+#: src/vpn_doctor/ui/main_window.py:706
+msgid "Quit"
+msgstr "Afsluiten"
+
+#: src/vpn_doctor/ui/main_window.py:732
+msgid "Some connections could not be stopped"
+msgstr "Sommige verbindingen konden niet worden verbroken"
+
+#: src/vpn_doctor/ui/main_window.py:735
+msgid "Quit anyway"
+msgstr "Toch afsluiten"
+
+#: src/vpn_doctor/ui/main_window.py:755
 msgid "No NetworkManager connection editor is installed"
 msgstr "Er is geen verbindingseditor voor NetworkManager geïnstalleerd"
 
-#: src/vpn_doctor/ui/main_window.py:636
+#: src/vpn_doctor/ui/main_window.py:767
 #, python-brace-format
 msgid "Cannot open the connection editor: {error}"
 msgstr "Kan de verbindingseditor niet openen: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:644
+#: src/vpn_doctor/ui/main_window.py:775
 msgid "General"
 msgstr "Algemeen"
 
-#: src/vpn_doctor/ui/main_window.py:647
+#: src/vpn_doctor/ui/main_window.py:778
 msgid "Appearance"
 msgstr "Uiterlijk"
 
-#: src/vpn_doctor/ui/main_window.py:653
+#: src/vpn_doctor/ui/main_window.py:784
 msgid " (custom)"
 msgstr " (aangepast)"
 
-#: src/vpn_doctor/ui/main_window.py:654
+#: src/vpn_doctor/ui/main_window.py:785
 msgid "Skin"
 msgstr "Thema"
 
-#: src/vpn_doctor/ui/main_window.py:666
+#: src/vpn_doctor/ui/main_window.py:797
 msgid "Custom skins"
 msgstr "Aangepaste thema's"
 
-#: src/vpn_doctor/ui/main_window.py:667
+#: src/vpn_doctor/ui/main_window.py:798
 #, python-brace-format
 msgid "Drop CSS files in {path}"
 msgstr "Plaats CSS-bestanden in {path}"
 
-#: src/vpn_doctor/ui/main_window.py:669
+#: src/vpn_doctor/ui/main_window.py:800
 msgid "Open folder"
 msgstr "Map openen"
 
-#: src/vpn_doctor/ui/main_window.py:669
+#: src/vpn_doctor/ui/main_window.py:800
 msgid "Reload"
 msgstr "Herladen"
 
-#: src/vpn_doctor/ui/main_window.py:676
+#: src/vpn_doctor/ui/main_window.py:807
 msgid "Startup animation"
 msgstr "Opstartanimatie"
 
-#: src/vpn_doctor/ui/main_window.py:677
+#: src/vpn_doctor/ui/main_window.py:808
 msgid "Logo and boot checks when VPN Doctor starts"
 msgstr "Logo en opstartcontroles wanneer VPN Doctor start"
 
-#: src/vpn_doctor/ui/main_window.py:686
+#: src/vpn_doctor/ui/main_window.py:817
 msgid "Startup"
 msgstr "Opstarten"
 
-#: src/vpn_doctor/ui/main_window.py:688
+#: src/vpn_doctor/ui/main_window.py:819
 msgid ""
 "To connect when the computer starts, without VPN Doctor, use the \"Connect "
 "automatically\" option of the connection in NetworkManager."
@@ -2044,27 +2108,27 @@ msgstr ""
 "NetworkManager om bij het opstarten van de computer verbinding te maken, "
 "zonder VPN Doctor."
 
-#: src/vpn_doctor/ui/main_window.py:696
+#: src/vpn_doctor/ui/main_window.py:827
 msgid "First connection"
 msgstr "Eerste verbinding"
 
-#: src/vpn_doctor/ui/main_window.py:699
+#: src/vpn_doctor/ui/main_window.py:830
 msgid "Default connection"
 msgstr "Standaardverbinding"
 
-#: src/vpn_doctor/ui/main_window.py:705
+#: src/vpn_doctor/ui/main_window.py:836
 msgid "Connect automatically"
 msgstr "Automatisch verbinden"
 
-#: src/vpn_doctor/ui/main_window.py:706
+#: src/vpn_doctor/ui/main_window.py:837
 msgid "Connect the default connection when VPN Doctor starts"
 msgstr "De standaardverbinding verbinden wanneer VPN Doctor start"
 
-#: src/vpn_doctor/ui/main_window.py:725
+#: src/vpn_doctor/ui/main_window.py:856
 msgid "Approved gateways"
 msgstr "Goedgekeurde gateways"
 
-#: src/vpn_doctor/ui/main_window.py:727
+#: src/vpn_doctor/ui/main_window.py:858
 msgid ""
 "openfortivpn gateways users of this computer may connect to without an "
 "administrator password. Revoking one asks for that password."
@@ -2072,28 +2136,28 @@ msgstr ""
 "openfortivpn-gateways waarmee gebruikers van deze computer verbinding mogen "
 "maken zonder beheerderswachtwoord. Intrekken vraagt om dat wachtwoord."
 
-#: src/vpn_doctor/ui/main_window.py:734
+#: src/vpn_doctor/ui/main_window.py:865
 msgid "No approved gateway yet"
 msgstr "Nog geen goedgekeurde gateway"
 
-#: src/vpn_doctor/ui/main_window.py:737
+#: src/vpn_doctor/ui/main_window.py:868
 #, python-brace-format
 msgid "Certificate: {pin}"
 msgstr "Certificaat: {pin}"
 
-#: src/vpn_doctor/ui/main_window.py:738 src/vpn_doctor/ui/main_window.py:746
+#: src/vpn_doctor/ui/main_window.py:869 src/vpn_doctor/ui/main_window.py:877
 msgid "Revoke"
 msgstr "Intrekken"
 
-#: src/vpn_doctor/ui/main_window.py:746
+#: src/vpn_doctor/ui/main_window.py:877
 msgid "Revoked"
 msgstr "Ingetrokken"
 
-#: src/vpn_doctor/ui/main_window.py:756
+#: src/vpn_doctor/ui/main_window.py:887
 msgid "Saved secrets"
 msgstr "Opgeslagen geheimen"
 
-#: src/vpn_doctor/ui/main_window.py:758
+#: src/vpn_doctor/ui/main_window.py:889
 msgid ""
 "Passwords and PEM pass phrases of openfortivpn profiles, kept in the desktop "
 "keyring. NetworkManager connections keep theirs in GNOME Settings."
@@ -2102,15 +2166,15 @@ msgstr ""
 "de sleutelbos van het bureaublad. NetworkManager-verbindingen bewaren die "
 "van hen in GNOME Instellingen."
 
-#: src/vpn_doctor/ui/main_window.py:765
+#: src/vpn_doctor/ui/main_window.py:896
 msgid "Forget"
 msgstr "Vergeten"
 
-#: src/vpn_doctor/ui/main_window.py:770
+#: src/vpn_doctor/ui/main_window.py:901
 msgid "Forgotten"
 msgstr "Gewist"
 
-#: src/vpn_doctor/ui/main_window.py:785
+#: src/vpn_doctor/ui/main_window.py:916
 msgid ""
 "Linux VPN troubleshooting assistant.\n"
 "Diagnose. Connect. Protect."
@@ -2118,42 +2182,42 @@ msgstr ""
 "Assistent voor het oplossen van VPN-problemen onder Linux.\n"
 "Diagnosticeren. Verbinden. Beschermen."
 
-#: src/vpn_doctor/ui/main_window.py:873
+#: src/vpn_doctor/ui/main_window.py:1010
 msgid "New VPN connection…"
 msgstr "Nieuwe VPN-verbinding…"
 
-#: src/vpn_doctor/ui/main_window.py:874
+#: src/vpn_doctor/ui/main_window.py:1011
 msgid "Reload connections"
 msgstr "Verbindingen herladen"
 
-#: src/vpn_doctor/ui/main_window.py:890
+#: src/vpn_doctor/ui/main_window.py:1027
 #, python-brace-format
 msgid "⚠ {count} network conflict: {first}"
 msgid_plural "⚠ {count} network conflicts: {first}"
 msgstr[0] "⚠ {count} netwerkconflict: {first}"
 msgstr[1] "⚠ {count} netwerkconflicten: {first}"
 
-#: src/vpn_doctor/ui/main_window.py:907
+#: src/vpn_doctor/ui/main_window.py:1044
 msgid "Close"
 msgstr "Sluiten"
 
-#: src/vpn_doctor/ui/main_window.py:930
+#: src/vpn_doctor/ui/main_window.py:1067
 msgid "Main menu"
 msgstr "Hoofdmenu"
 
-#: src/vpn_doctor/ui/main_window.py:937
+#: src/vpn_doctor/ui/main_window.py:1074
 msgid "Preferences"
 msgstr "Voorkeuren"
 
-#: src/vpn_doctor/ui/main_window.py:938
+#: src/vpn_doctor/ui/main_window.py:1075
 msgid "Forget saved secrets of this connection"
 msgstr "Opgeslagen geheimen van deze verbinding vergeten"
 
-#: src/vpn_doctor/ui/main_window.py:941
+#: src/vpn_doctor/ui/main_window.py:1078
 msgid "About VPN Doctor"
 msgstr "Over VPN Doctor"
 
-#: src/vpn_doctor/ui/main_window.py:960
+#: src/vpn_doctor/ui/main_window.py:1097
 #, python-brace-format
 msgid ""
 "{name} is managed by NetworkManager: edit its secrets in GNOME Settings."
@@ -2161,16 +2225,16 @@ msgstr ""
 "{name} wordt beheerd door NetworkManager: bewerk de geheimen ervan in GNOME "
 "Instellingen."
 
-#: src/vpn_doctor/ui/main_window.py:965
+#: src/vpn_doctor/ui/main_window.py:1102
 #, python-brace-format
 msgid "Saved secrets forgotten for {name}"
 msgstr "Opgeslagen geheimen vergeten voor {name}"
 
-#: src/vpn_doctor/ui/main_window.py:967
+#: src/vpn_doctor/ui/main_window.py:1104
 msgid "The keyring is not reachable"
 msgstr "De sleutelbos is niet bereikbaar"
 
-#: src/vpn_doctor/ui/main_window.py:1001
+#: src/vpn_doctor/ui/main_window.py:1138
 #, python-brace-format
 msgid "Skin {name}, line {line}: {error}"
 msgstr "Thema {name}, regel {line}: {error}"
@@ -2284,9 +2348,6 @@ msgstr[1] "Verbindingen scannen… {count} gevonden"
 #: src/vpn_doctor/ui/view_models.py:135
 msgid "Ready. Diagnose. Connect. Protect."
 msgstr "Gereed. Diagnosticeren. Verbinden. Beschermen."
-
-#~ msgid "Open a connection"
-#~ msgstr "Een verbinding openen"
 
 #~ msgid "Connections"
 #~ msgstr "Verbindingen"

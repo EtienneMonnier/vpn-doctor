@@ -40,6 +40,7 @@ vpn_doctor = [
   "ui/assets/*.png",
   "ui/assets/status/*.svg",
   "ui/assets/icons/hicolor/*/apps/*.png",
+  "ui/assets/tray/*.svg",
 ]
 
 [tool.ruff]

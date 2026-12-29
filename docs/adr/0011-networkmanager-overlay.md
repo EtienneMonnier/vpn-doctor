@@ -29,6 +29,7 @@ the VPN plugin log in the journal. No existing tool explains them.
   need options the plugin lacks.
 - NetworkManager connections outlive the VPN Doctor window, like in GNOME
   Settings. Only tunnels VPN Doctor runs itself stop with the window.
+  (Replaced by ADR-0014: closing asks what to do with active connections.)
 
 ## Consequences
 

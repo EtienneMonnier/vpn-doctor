@@ -4,10 +4,19 @@
 
 ### Added
 
+- Closing the window while connections are active asks what to do: reduce to
+  the tray, or disconnect and quit (ADR-0014). The tray icon lists the active
+  connections. Translated in all seven languages.
 - OpenVPN: `VERIFY EKU ERROR`, `VERIFY KU ERROR` and `VERIFY X509NAME ERROR`
   are explained (the server certificate lacks the server usage or has another
   name), with the trade-off of removing the check. Translated in all seven
   languages.
+
+### Changed
+
+- Starting VPN Doctor again brings back its window instead of opening another.
+- The app icon of the Wasteland build is a new phosphor tile, now in the
+  repository.
 
 ## 0.3.0 - 2026-11-10
 

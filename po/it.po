@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: vpn-doctor 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/EtienneMonnier/vpn-doctor/issues\n"
-"POT-Creation-Date: 2026-11-10 11:38+0100\n"
+"POT-Creation-Date: 2026-11-10 11:53+0100\n"
 "PO-Revision-Date: 2026-10-30 12:28+0100\n"
 "Last-Translator: Claude (AI-assisted)\n"
 "Language-Team: Italian\n"
@@ -96,8 +96,8 @@ msgid "Asking NetworkManager"
 msgstr "Interrogazione di NetworkManager"
 
 #: src/vpn_doctor/backend/networkmanager.py:292
-#: src/vpn_doctor/core/controller.py:649 src/vpn_doctor/ui/main_window.py:184
-#: src/vpn_doctor/ui/main_window.py:451 src/vpn_doctor/ui/view_models.py:81
+#: src/vpn_doctor/core/controller.py:683 src/vpn_doctor/ui/main_window.py:188
+#: src/vpn_doctor/ui/main_window.py:457 src/vpn_doctor/ui/view_models.py:81
 msgid "Disconnected"
 msgstr "Disconnesso"
 
@@ -200,98 +200,98 @@ msgstr "Un processo di backend è già in esecuzione"
 msgid "The backend process does not accept input"
 msgstr "Il processo di backend non accetta input"
 
-#: src/vpn_doctor/core/controller.py:96
+#: src/vpn_doctor/core/controller.py:108
 #, python-brace-format
 msgid "Unknown profile: {name}"
 msgstr "Profilo sconosciuto: {name}"
 
-#: src/vpn_doctor/core/controller.py:200
+#: src/vpn_doctor/core/controller.py:212
 msgid "Gateway latency"
 msgstr "Latenza del gateway"
 
-#: src/vpn_doctor/core/controller.py:205
+#: src/vpn_doctor/core/controller.py:217
 msgid "Tunnel latency"
 msgstr "Latenza del tunnel"
 
-#: src/vpn_doctor/core/controller.py:316
+#: src/vpn_doctor/core/controller.py:350
 msgid "Print one JSON object instead of text (for scripts and agents)"
 msgstr "Stampa un unico oggetto JSON invece del testo (per script e agenti)"
 
-#: src/vpn_doctor/core/controller.py:318
+#: src/vpn_doctor/core/controller.py:352
 msgid "Show VPN Doctor version"
 msgstr "Mostra la versione di VPN Doctor"
 
-#: src/vpn_doctor/core/controller.py:331
+#: src/vpn_doctor/core/controller.py:365
 msgid "Profile or NetworkManager connection name (default: the first one)"
 msgstr ""
 "Nome del profilo o della connessione NetworkManager (predefinito: il primo)"
 
-#: src/vpn_doctor/core/controller.py:334
+#: src/vpn_doctor/core/controller.py:368
 msgid "Run basic diagnostics"
 msgstr "Esegue la diagnostica di base"
 
-#: src/vpn_doctor/core/controller.py:335
+#: src/vpn_doctor/core/controller.py:369
 msgid "List VPN connections and profiles"
 msgstr "Elenca connessioni e profili VPN"
 
-#: src/vpn_doctor/core/controller.py:336
+#: src/vpn_doctor/core/controller.py:370
 msgid "Show connection status"
 msgstr "Mostra lo stato della connessione"
 
-#: src/vpn_doctor/core/controller.py:337
+#: src/vpn_doctor/core/controller.py:371
 msgid "Launch the experimental GTK UI"
 msgstr "Avvia l'interfaccia GTK sperimentale"
 
-#: src/vpn_doctor/core/controller.py:341
+#: src/vpn_doctor/core/controller.py:375
 msgid "Connect a profile"
 msgstr "Connette un profilo"
 
-#: src/vpn_doctor/core/controller.py:347
+#: src/vpn_doctor/core/controller.py:381
 msgid "Print the backend command without starting a VPN process"
 msgstr "Stampa il comando del backend senza avviare alcun processo VPN"
 
-#: src/vpn_doctor/core/controller.py:352
+#: src/vpn_doctor/core/controller.py:386
 msgid "Wait until the backend reports connected, failed or timeout"
 msgstr "Attende finché il backend segnala connesso, fallito o tempo scaduto"
 
-#: src/vpn_doctor/core/controller.py:358
+#: src/vpn_doctor/core/controller.py:392
 msgid "Maximum wait time in seconds when --wait is used"
 msgstr "Tempo di attesa massimo in secondi quando si usa --wait"
 
-#: src/vpn_doctor/core/controller.py:363
+#: src/vpn_doctor/core/controller.py:397
 msgid "Disconnect the active VPN session"
 msgstr "Disconnette la sessione VPN attiva"
 
-#: src/vpn_doctor/core/controller.py:369
+#: src/vpn_doctor/core/controller.py:403
 msgid "List the gateways approved on this computer"
 msgstr "Elenca i gateway approvati su questo computer"
 
-#: src/vpn_doctor/core/controller.py:374
+#: src/vpn_doctor/core/controller.py:408
 msgid "Approve the gateway of a profile (administrator password)"
 msgstr "Approva il gateway di un profilo (password di amministratore)"
 
-#: src/vpn_doctor/core/controller.py:379
+#: src/vpn_doctor/core/controller.py:413
 msgid "Revoke an approved gateway (administrator password)"
 msgstr "Revoca un gateway approvato (password di amministratore)"
 
-#: src/vpn_doctor/core/controller.py:386
+#: src/vpn_doctor/core/controller.py:420
 msgid ""
 "Detect route and DNS conflicts between active VPNs and the local network"
 msgstr "Rileva conflitti di rotte e DNS tra le VPN attive e la rete locale"
 
-#: src/vpn_doctor/core/controller.py:392
+#: src/vpn_doctor/core/controller.py:426
 msgid "Remove the secrets remembered in the keyring for a profile"
 msgstr "Rimuove i segreti memorizzati nel portachiavi per un profilo"
 
-#: src/vpn_doctor/core/controller.py:398
+#: src/vpn_doctor/core/controller.py:432
 msgid "Diagnose a Remote Desktop server reached through the VPN"
 msgstr "Diagnostica un server Desktop remoto raggiunto tramite la VPN"
 
-#: src/vpn_doctor/core/controller.py:401
+#: src/vpn_doctor/core/controller.py:435
 msgid "RDP server name or address"
 msgstr "Nome o indirizzo del server RDP"
 
-#: src/vpn_doctor/core/controller.py:407
+#: src/vpn_doctor/core/controller.py:441
 msgid ""
 "FreeRDP/Remmina log to explain, '-' for stdin (e.g. journalctl --user -b -o "
 "cat | vpn-doctor rdp HOST --log -)"
@@ -299,94 +299,94 @@ msgstr ""
 "Log di FreeRDP/Remmina da spiegare, '-' per stdin (ad es. journalctl --user "
 "-b -o cat | vpn-doctor rdp HOST --log -)"
 
-#: src/vpn_doctor/core/controller.py:414
+#: src/vpn_doctor/core/controller.py:448
 msgid "Check an OpenVPN file (.ovpn) before importing it into NetworkManager"
 msgstr ""
 "Controllare un file OpenVPN (.ovpn) prima di importarlo in NetworkManager"
 
 #
-#: src/vpn_doctor/core/controller.py:417
+#: src/vpn_doctor/core/controller.py:451
 msgid "OpenVPN configuration file"
 msgstr "File di configurazione OpenVPN"
 
-#: src/vpn_doctor/core/controller.py:460
+#: src/vpn_doctor/core/controller.py:494
 msgid "Expected HOST:PORT"
 msgstr "Atteso HOST:PORT"
 
-#: src/vpn_doctor/core/controller.py:469
+#: src/vpn_doctor/core/controller.py:503
 msgid "The keyring is not reachable: install PyGObject and libsecret."
 msgstr "Il portachiavi non è raggiungibile: installare PyGObject e libsecret."
 
-#: src/vpn_doctor/core/controller.py:471
+#: src/vpn_doctor/core/controller.py:505
 #, python-brace-format
 msgid "Secrets forgotten for {name}"
 msgstr "Segreti dimenticati per {name}"
 
-#: src/vpn_doctor/core/controller.py:495 src/vpn_doctor/ui/main_window.py:906
+#: src/vpn_doctor/core/controller.py:529 src/vpn_doctor/ui/main_window.py:1043
 msgid "Network conflicts"
 msgstr "Conflitti di rete"
 
-#: src/vpn_doctor/core/controller.py:499
+#: src/vpn_doctor/core/controller.py:533
 msgid "No conflict between active VPNs and the local network."
 msgstr "Nessun conflitto tra le VPN attive e la rete locale."
 
-#: src/vpn_doctor/core/controller.py:515 src/vpn_doctor/core/controller.py:541
+#: src/vpn_doctor/core/controller.py:549 src/vpn_doctor/core/controller.py:575
 #, python-brace-format
 msgid "Cannot read {path}: {error}"
 msgstr "Impossibile leggere {path}: {error}"
 
-#: src/vpn_doctor/core/controller.py:516
+#: src/vpn_doctor/core/controller.py:550
 msgid "RDP client log analysis"
 msgstr "Analisi del log del client RDP"
 
-#: src/vpn_doctor/core/controller.py:543
+#: src/vpn_doctor/core/controller.py:577
 msgid "OpenVPN file check"
 msgstr "Controllo del file OpenVPN"
 
-#: src/vpn_doctor/core/controller.py:555
+#: src/vpn_doctor/core/controller.py:589
 #: src/vpn_doctor/diagnostics/ovpn_check.py:228
 msgid "Import"
 msgstr "Importazione"
 
-#: src/vpn_doctor/core/controller.py:558 src/vpn_doctor/core/controller.py:682
-#: src/vpn_doctor/core/controller.py:690 src/vpn_doctor/ui/main_window.py:330
-#: src/vpn_doctor/ui/main_window.py:467
+#: src/vpn_doctor/core/controller.py:592 src/vpn_doctor/core/controller.py:716
+#: src/vpn_doctor/core/controller.py:724 src/vpn_doctor/ui/main_window.py:334
+#: src/vpn_doctor/ui/main_window.py:473
 #, python-brace-format
 msgid "Suggestion: {text}"
 msgstr "Suggerimento: {text}"
 
-#: src/vpn_doctor/core/controller.py:561
+#: src/vpn_doctor/core/controller.py:595
 #, python-brace-format
 msgid "Import it with: nmcli connection import type openvpn file {file}"
 msgstr "Importarlo con: nmcli connection import type openvpn file {file}"
 
-#: src/vpn_doctor/core/controller.py:574
+#: src/vpn_doctor/core/controller.py:608
 #, python-brace-format
 msgid "- {name} ({vpn_type} via NetworkManager)"
 msgstr "- {name} ({vpn_type} tramite NetworkManager)"
 
-#: src/vpn_doctor/core/controller.py:604
+#: src/vpn_doctor/core/controller.py:638
 msgid "The privileged helper is not installed: gateways need no approval."
 msgstr ""
 "L'helper privilegiato non è installato: i gateway non richiedono "
 "approvazione."
 
-#: src/vpn_doctor/core/controller.py:606 src/vpn_doctor/ui/main_window.py:401
-#: src/vpn_doctor/ui/main_window.py:736
+#: src/vpn_doctor/core/controller.py:640 src/vpn_doctor/ui/main_window.py:407
+#: src/vpn_doctor/ui/main_window.py:867
 msgid "system CA"
 msgstr "CA di sistema"
 
-#: src/vpn_doctor/core/controller.py:607
+#: src/vpn_doctor/core/controller.py:641
 #, python-brace-format
 msgid "- {gateway} (certificate: {pin})"
 msgstr "- {gateway} (certificato: {pin})"
 
-#: src/vpn_doctor/core/controller.py:631
+#: src/vpn_doctor/core/controller.py:665
 #, python-brace-format
 msgid "Backend process error: {error}"
 msgstr "Errore del processo di backend: {error}"
 
-#: src/vpn_doctor/core/controller.py:644
+#: src/vpn_doctor/core/controller.py:678
 msgid "Connection started"
 msgstr "Connessione avviata"
 
@@ -1626,14 +1626,21 @@ msgid ""
 "The server certificate is valid, but it is not the one the connection "
 "expects: it lacks the \"server\" usage (`remote-cert-tls server`) or has "
 "another name (`verify-x509-name`)."
-msgstr "Il certificato del server è valido, ma non è quello che la connessione si aspetta: non ha l'uso «server» (`remote-cert-tls server`) oppure ha un altro nome (`verify-x509-name`)."
+msgstr ""
+"Il certificato del server è valido, ma non è quello che la connessione si "
+"aspetta: non ha l'uso «server» (`remote-cert-tls server`) oppure ha un altro "
+"nome (`verify-x509-name`)."
 
 #: src/vpn_doctor/diagnostics/vpn_plugins.py:159
 msgid ""
 "If the server is the right one, its certificate was made without the server "
 "usage: ask the VPN administrator to reissue it. Meanwhile, removing the "
 "check from the connection settings makes it connect, but less safely."
-msgstr "Se il server è quello giusto, il suo certificato è stato creato senza l'uso server: chiedere all'amministratore della VPN di riemetterlo. Nel frattempo, rimuovere questo controllo dalle impostazioni della connessione permette di connettersi, ma in modo meno sicuro."
+msgstr ""
+"Se il server è quello giusto, il suo certificato è stato creato senza l'uso "
+"server: chiedere all'amministratore della VPN di riemetterlo. Nel frattempo, "
+"rimuovere questo controllo dalle impostazioni della connessione permette di "
+"connettersi, ma in modo meno sicuro."
 
 #: src/vpn_doctor/diagnostics/vpn_plugins.py:169
 msgid ""
@@ -1811,111 +1818,112 @@ msgstr ""
 "Il profilo \"{name}\" contiene un segreto. Le password non devono essere "
 "memorizzate nei file dei profili."
 
-#: src/vpn_doctor/ui/main_window.py:46
+#: src/vpn_doctor/ui/main_window.py:47
 msgid "Diagnose. Connect. Protect."
 msgstr "Diagnostica. Connetti. Proteggi."
 
-#: src/vpn_doctor/ui/main_window.py:125
+#: src/vpn_doctor/ui/main_window.py:129
 msgid "Remember in the keyring"
 msgstr "Ricorda nel portachiavi"
 
-#: src/vpn_doctor/ui/main_window.py:131 src/vpn_doctor/ui/main_window.py:410
+#: src/vpn_doctor/ui/main_window.py:135 src/vpn_doctor/ui/main_window.py:416
+#: src/vpn_doctor/ui/main_window.py:658 src/vpn_doctor/ui/main_window.py:734
 msgid "Cancel"
 msgstr "Annulla"
 
-#: src/vpn_doctor/ui/main_window.py:176
+#: src/vpn_doctor/ui/main_window.py:180
 msgid "■ STATUS"
 msgstr "■ STATO"
 
-#: src/vpn_doctor/ui/main_window.py:200
+#: src/vpn_doctor/ui/main_window.py:204
 msgid "■ CONNECTION"
 msgstr "■ CONNESSIONE"
 
-#: src/vpn_doctor/ui/main_window.py:206
+#: src/vpn_doctor/ui/main_window.py:210
 msgid "Settings…"
 msgstr "Impostazioni…"
 
-#: src/vpn_doctor/ui/main_window.py:209
+#: src/vpn_doctor/ui/main_window.py:213
 msgid "Edit this connection in NetworkManager"
 msgstr "Modifica questa connessione in NetworkManager"
 
-#: src/vpn_doctor/ui/main_window.py:217
+#: src/vpn_doctor/ui/main_window.py:221
 msgid "TYPE"
 msgstr "TIPO"
 
-#: src/vpn_doctor/ui/main_window.py:218
+#: src/vpn_doctor/ui/main_window.py:222
 msgid "GATEWAY"
 msgstr "GATEWAY"
 
-#: src/vpn_doctor/ui/main_window.py:219
+#: src/vpn_doctor/ui/main_window.py:223
 msgid "MANAGED BY"
 msgstr "GESTITA DA"
 
-#: src/vpn_doctor/ui/main_window.py:231 src/vpn_doctor/ui/main_window.py:393
+#: src/vpn_doctor/ui/main_window.py:235 src/vpn_doctor/ui/main_window.py:399
 msgid "Connect"
 msgstr "Connetti"
 
-#: src/vpn_doctor/ui/main_window.py:236
+#: src/vpn_doctor/ui/main_window.py:240
 msgid "Disconnect"
 msgstr "Disconnetti"
 
-#: src/vpn_doctor/ui/main_window.py:240
+#: src/vpn_doctor/ui/main_window.py:244
 msgid "Diagnose"
 msgstr "Diagnostica"
 
-#: src/vpn_doctor/ui/main_window.py:252
+#: src/vpn_doctor/ui/main_window.py:256
 msgid "■ LOG"
 msgstr "■ LOG"
 
-#: src/vpn_doctor/ui/main_window.py:291
+#: src/vpn_doctor/ui/main_window.py:295
 #, python-brace-format
 msgid "{name} was already connected before VPN Doctor started"
 msgstr "{name} era già connesso prima dell'avvio di VPN Doctor"
 
-#: src/vpn_doctor/ui/main_window.py:321
+#: src/vpn_doctor/ui/main_window.py:325
 msgid "Measuring latency…"
 msgstr "Misurazione della latenza…"
 
-#: src/vpn_doctor/ui/main_window.py:325
+#: src/vpn_doctor/ui/main_window.py:329
 #, python-brace-format
 msgid "Latency measure failed: {error}"
 msgstr "Misurazione della latenza non riuscita: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:357
+#: src/vpn_doctor/ui/main_window.py:363
 #, python-brace-format
 msgid "Could not send the answer: {error}"
 msgstr "Impossibile inviare la risposta: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:362
+#: src/vpn_doctor/ui/main_window.py:368
 #, python-brace-format
 msgid "{name} asks for more information"
 msgstr "{name} richiede altre informazioni"
 
-#: src/vpn_doctor/ui/main_window.py:364
+#: src/vpn_doctor/ui/main_window.py:370
 msgid "Send"
 msgstr "Invia"
 
-#: src/vpn_doctor/ui/main_window.py:381
+#: src/vpn_doctor/ui/main_window.py:387
 msgid "Using the password remembered in the keyring"
 msgstr "Uso della password memorizzata nel portachiavi"
 
-#: src/vpn_doctor/ui/main_window.py:391
+#: src/vpn_doctor/ui/main_window.py:397
 #, python-brace-format
 msgid "VPN password for {name}"
 msgstr "Password VPN per {name}"
 
-#: src/vpn_doctor/ui/main_window.py:392
+#: src/vpn_doctor/ui/main_window.py:398
 msgid ""
 "The password is sent to openfortivpn through stdin, never written to a file."
 msgstr ""
 "La password viene passata a openfortivpn tramite stdin, mai scritta in un "
 "file."
 
-#: src/vpn_doctor/ui/main_window.py:403
+#: src/vpn_doctor/ui/main_window.py:409
 msgid "Approve this VPN gateway?"
 msgstr "Approvare questo gateway VPN?"
 
-#: src/vpn_doctor/ui/main_window.py:405
+#: src/vpn_doctor/ui/main_window.py:411
 #, python-brace-format
 msgid ""
 "{gateway}\n"
@@ -1932,114 +1940,170 @@ msgstr ""
 "di questo computer vi si connettono senza password di amministratore e VPN "
 "Doctor rifiuta qualsiasi altro gateway o certificato."
 
-#: src/vpn_doctor/ui/main_window.py:411
+#: src/vpn_doctor/ui/main_window.py:417
 msgid "Approve"
 msgstr "Approva"
 
-#: src/vpn_doctor/ui/main_window.py:418
+#: src/vpn_doctor/ui/main_window.py:424
 #, python-brace-format
 msgid "Approving {gateway}…"
 msgstr "Approvazione di {gateway}…"
 
-#: src/vpn_doctor/ui/main_window.py:432
+#: src/vpn_doctor/ui/main_window.py:438
 #, python-brace-format
 msgid "Connecting {name}…"
 msgstr "Connessione a {name}…"
 
-#: src/vpn_doctor/ui/main_window.py:441
+#: src/vpn_doctor/ui/main_window.py:447
 #, python-brace-format
 msgid "Could not start the VPN backend: {error}"
 msgstr "Impossibile avviare il backend VPN: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:445
+#: src/vpn_doctor/ui/main_window.py:451
 msgid "Stopping connection…"
 msgstr "Arresto della connessione…"
 
-#: src/vpn_doctor/ui/main_window.py:449
+#: src/vpn_doctor/ui/main_window.py:455
 #, python-brace-format
 msgid "Disconnect failed: {error}"
 msgstr "Disconnessione non riuscita: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:456
+#: src/vpn_doctor/ui/main_window.py:462
 msgid "Running diagnostics…"
 msgstr "Diagnostica in corso…"
 
-#: src/vpn_doctor/ui/main_window.py:460
+#: src/vpn_doctor/ui/main_window.py:466
 #, python-brace-format
 msgid "Diagnostics failed: {error}"
 msgstr "Diagnostica non riuscita: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:515
+#: src/vpn_doctor/ui/main_window.py:533
 msgid "Show"
 msgstr "Mostra"
 
-#: src/vpn_doctor/ui/main_window.py:528
+#: src/vpn_doctor/ui/main_window.py:546
 msgid "New or reload connections"
 msgstr "Nuova connessione o ricarica"
 
-#: src/vpn_doctor/ui/main_window.py:565
+#: src/vpn_doctor/ui/main_window.py:583
 msgid "Click or press a key to skip"
 msgstr "Fare clic o premere un tasto per saltare"
 
-#: src/vpn_doctor/ui/main_window.py:613
+#: src/vpn_doctor/ui/main_window.py:631
 msgid "Connecting automatically (Preferences)"
 msgstr "Connessione automatica (Preferenze)"
 
-#: src/vpn_doctor/ui/main_window.py:624
+#: src/vpn_doctor/ui/main_window.py:648
+#, python-brace-format
+msgid "{names} is still active."
+msgid_plural "{names} are still active."
+msgstr[0] "{names} è ancora attiva."
+msgstr[1] "{names} sono ancora attive."
+
+#: src/vpn_doctor/ui/main_window.py:651
+msgid "Reduce to the tray"
+msgstr "Riduci nell’area di notifica"
+
+#: src/vpn_doctor/ui/main_window.py:653
+msgid "Keep in the background"
+msgstr "Mantieni in background"
+
+#: src/vpn_doctor/ui/main_window.py:655
+msgid ""
+"This desktop shows no tray icons. Start VPN Doctor again to get its window "
+"back."
+msgstr ""
+"Questo desktop non mostra icone nell’area di notifica. Avviare di nuovo VPN "
+"Doctor per riaprire la finestra."
+
+#: src/vpn_doctor/ui/main_window.py:657
+msgid "Close VPN Doctor?"
+msgstr "Chiudere VPN Doctor?"
+
+#: src/vpn_doctor/ui/main_window.py:659 src/vpn_doctor/ui/main_window.py:706
+msgid "Disconnect and quit"
+msgstr "Disconnetti ed esci"
+
+#: src/vpn_doctor/ui/main_window.py:695
+#, python-brace-format
+msgid "Active: {name}"
+msgstr "Attiva: {name}"
+
+#: src/vpn_doctor/ui/main_window.py:696
+msgid "No active connection"
+msgstr "Nessuna connessione attiva"
+
+#: src/vpn_doctor/ui/main_window.py:703
+msgid "Open VPN Doctor"
+msgstr "Apri VPN Doctor"
+
+#: src/vpn_doctor/ui/main_window.py:706
+msgid "Quit"
+msgstr "Esci"
+
+#: src/vpn_doctor/ui/main_window.py:732
+msgid "Some connections could not be stopped"
+msgstr "Non è stato possibile interrompere alcune connessioni"
+
+#: src/vpn_doctor/ui/main_window.py:735
+msgid "Quit anyway"
+msgstr "Esci comunque"
+
+#: src/vpn_doctor/ui/main_window.py:755
 msgid "No NetworkManager connection editor is installed"
 msgstr "Nessun editor di connessioni di NetworkManager è installato"
 
-#: src/vpn_doctor/ui/main_window.py:636
+#: src/vpn_doctor/ui/main_window.py:767
 #, python-brace-format
 msgid "Cannot open the connection editor: {error}"
 msgstr "Impossibile aprire l'editor di connessioni: {error}"
 
-#: src/vpn_doctor/ui/main_window.py:644
+#: src/vpn_doctor/ui/main_window.py:775
 msgid "General"
 msgstr "Generale"
 
-#: src/vpn_doctor/ui/main_window.py:647
+#: src/vpn_doctor/ui/main_window.py:778
 msgid "Appearance"
 msgstr "Aspetto"
 
-#: src/vpn_doctor/ui/main_window.py:653
+#: src/vpn_doctor/ui/main_window.py:784
 msgid " (custom)"
 msgstr " (personalizzato)"
 
-#: src/vpn_doctor/ui/main_window.py:654
+#: src/vpn_doctor/ui/main_window.py:785
 msgid "Skin"
 msgstr "Tema"
 
-#: src/vpn_doctor/ui/main_window.py:666
+#: src/vpn_doctor/ui/main_window.py:797
 msgid "Custom skins"
 msgstr "Temi personalizzati"
 
-#: src/vpn_doctor/ui/main_window.py:667
+#: src/vpn_doctor/ui/main_window.py:798
 #, python-brace-format
 msgid "Drop CSS files in {path}"
 msgstr "Inserire i file CSS in {path}"
 
-#: src/vpn_doctor/ui/main_window.py:669
+#: src/vpn_doctor/ui/main_window.py:800
 msgid "Open folder"
 msgstr "Apri cartella"
 
-#: src/vpn_doctor/ui/main_window.py:669
+#: src/vpn_doctor/ui/main_window.py:800
 msgid "Reload"
 msgstr "Ricarica"
 
-#: src/vpn_doctor/ui/main_window.py:676
+#: src/vpn_doctor/ui/main_window.py:807
 msgid "Startup animation"
 msgstr "Animazione di avvio"
 
-#: src/vpn_doctor/ui/main_window.py:677
+#: src/vpn_doctor/ui/main_window.py:808
 msgid "Logo and boot checks when VPN Doctor starts"
 msgstr "Logo e controlli iniziali all'avvio di VPN Doctor"
 
-#: src/vpn_doctor/ui/main_window.py:686
+#: src/vpn_doctor/ui/main_window.py:817
 msgid "Startup"
 msgstr "Avvio"
 
-#: src/vpn_doctor/ui/main_window.py:688
+#: src/vpn_doctor/ui/main_window.py:819
 msgid ""
 "To connect when the computer starts, without VPN Doctor, use the \"Connect "
 "automatically\" option of the connection in NetworkManager."
@@ -2047,27 +2111,27 @@ msgstr ""
 "Per connettersi all'avvio del computer, senza VPN Doctor, usare l'opzione "
 "«Connetti automaticamente» della connessione in NetworkManager."
 
-#: src/vpn_doctor/ui/main_window.py:696
+#: src/vpn_doctor/ui/main_window.py:827
 msgid "First connection"
 msgstr "Prima connessione"
 
-#: src/vpn_doctor/ui/main_window.py:699
+#: src/vpn_doctor/ui/main_window.py:830
 msgid "Default connection"
 msgstr "Connessione predefinita"
 
-#: src/vpn_doctor/ui/main_window.py:705
+#: src/vpn_doctor/ui/main_window.py:836
 msgid "Connect automatically"
 msgstr "Connetti automaticamente"
 
-#: src/vpn_doctor/ui/main_window.py:706
+#: src/vpn_doctor/ui/main_window.py:837
 msgid "Connect the default connection when VPN Doctor starts"
 msgstr "Connette la connessione predefinita all'avvio di VPN Doctor"
 
-#: src/vpn_doctor/ui/main_window.py:725
+#: src/vpn_doctor/ui/main_window.py:856
 msgid "Approved gateways"
 msgstr "Gateway approvati"
 
-#: src/vpn_doctor/ui/main_window.py:727
+#: src/vpn_doctor/ui/main_window.py:858
 msgid ""
 "openfortivpn gateways users of this computer may connect to without an "
 "administrator password. Revoking one asks for that password."
@@ -2076,28 +2140,28 @@ msgstr ""
 "senza password di amministratore. Per revocarne uno viene richiesta tale "
 "password."
 
-#: src/vpn_doctor/ui/main_window.py:734
+#: src/vpn_doctor/ui/main_window.py:865
 msgid "No approved gateway yet"
 msgstr "Nessun gateway approvato"
 
-#: src/vpn_doctor/ui/main_window.py:737
+#: src/vpn_doctor/ui/main_window.py:868
 #, python-brace-format
 msgid "Certificate: {pin}"
 msgstr "Certificato: {pin}"
 
-#: src/vpn_doctor/ui/main_window.py:738 src/vpn_doctor/ui/main_window.py:746
+#: src/vpn_doctor/ui/main_window.py:869 src/vpn_doctor/ui/main_window.py:877
 msgid "Revoke"
 msgstr "Revoca"
 
-#: src/vpn_doctor/ui/main_window.py:746
+#: src/vpn_doctor/ui/main_window.py:877
 msgid "Revoked"
 msgstr "Revocato"
 
-#: src/vpn_doctor/ui/main_window.py:756
+#: src/vpn_doctor/ui/main_window.py:887
 msgid "Saved secrets"
 msgstr "Segreti salvati"
 
-#: src/vpn_doctor/ui/main_window.py:758
+#: src/vpn_doctor/ui/main_window.py:889
 msgid ""
 "Passwords and PEM pass phrases of openfortivpn profiles, kept in the desktop "
 "keyring. NetworkManager connections keep theirs in GNOME Settings."
@@ -2106,15 +2170,15 @@ msgstr ""
 "portachiavi del desktop. Le connessioni NetworkManager conservano i propri "
 "nelle Impostazioni di GNOME."
 
-#: src/vpn_doctor/ui/main_window.py:765
+#: src/vpn_doctor/ui/main_window.py:896
 msgid "Forget"
 msgstr "Dimentica"
 
-#: src/vpn_doctor/ui/main_window.py:770
+#: src/vpn_doctor/ui/main_window.py:901
 msgid "Forgotten"
 msgstr "Dimenticati"
 
-#: src/vpn_doctor/ui/main_window.py:785
+#: src/vpn_doctor/ui/main_window.py:916
 msgid ""
 "Linux VPN troubleshooting assistant.\n"
 "Diagnose. Connect. Protect."
@@ -2122,42 +2186,42 @@ msgstr ""
 "Assistente per la risoluzione dei problemi VPN su Linux.\n"
 "Diagnostica. Connetti. Proteggi."
 
-#: src/vpn_doctor/ui/main_window.py:873
+#: src/vpn_doctor/ui/main_window.py:1010
 msgid "New VPN connection…"
 msgstr "Nuova connessione VPN…"
 
-#: src/vpn_doctor/ui/main_window.py:874
+#: src/vpn_doctor/ui/main_window.py:1011
 msgid "Reload connections"
 msgstr "Ricarica connessioni"
 
-#: src/vpn_doctor/ui/main_window.py:890
+#: src/vpn_doctor/ui/main_window.py:1027
 #, python-brace-format
 msgid "⚠ {count} network conflict: {first}"
 msgid_plural "⚠ {count} network conflicts: {first}"
 msgstr[0] "⚠ {count} conflitto di rete: {first}"
 msgstr[1] "⚠ {count} conflitti di rete: {first}"
 
-#: src/vpn_doctor/ui/main_window.py:907
+#: src/vpn_doctor/ui/main_window.py:1044
 msgid "Close"
 msgstr "Chiudi"
 
-#: src/vpn_doctor/ui/main_window.py:930
+#: src/vpn_doctor/ui/main_window.py:1067
 msgid "Main menu"
 msgstr "Menu principale"
 
-#: src/vpn_doctor/ui/main_window.py:937
+#: src/vpn_doctor/ui/main_window.py:1074
 msgid "Preferences"
 msgstr "Preferenze"
 
-#: src/vpn_doctor/ui/main_window.py:938
+#: src/vpn_doctor/ui/main_window.py:1075
 msgid "Forget saved secrets of this connection"
 msgstr "Dimentica i segreti salvati di questa connessione"
 
-#: src/vpn_doctor/ui/main_window.py:941
+#: src/vpn_doctor/ui/main_window.py:1078
 msgid "About VPN Doctor"
 msgstr "Informazioni su VPN Doctor"
 
-#: src/vpn_doctor/ui/main_window.py:960
+#: src/vpn_doctor/ui/main_window.py:1097
 #, python-brace-format
 msgid ""
 "{name} is managed by NetworkManager: edit its secrets in GNOME Settings."
@@ -2165,16 +2229,16 @@ msgstr ""
 "{name} è gestita da NetworkManager: modificarne i segreti nelle Impostazioni "
 "di GNOME."
 
-#: src/vpn_doctor/ui/main_window.py:965
+#: src/vpn_doctor/ui/main_window.py:1102
 #, python-brace-format
 msgid "Saved secrets forgotten for {name}"
 msgstr "Segreti salvati dimenticati per {name}"
 
-#: src/vpn_doctor/ui/main_window.py:967
+#: src/vpn_doctor/ui/main_window.py:1104
 msgid "The keyring is not reachable"
 msgstr "Il portachiavi non è raggiungibile"
 
-#: src/vpn_doctor/ui/main_window.py:1001
+#: src/vpn_doctor/ui/main_window.py:1138
 #, python-brace-format
 msgid "Skin {name}, line {line}: {error}"
 msgstr "Tema {name}, riga {line}: {error}"
@@ -2288,9 +2352,6 @@ msgstr[1] "Scansione connessioni… {count} trovate"
 #: src/vpn_doctor/ui/view_models.py:135
 msgid "Ready. Diagnose. Connect. Protect."
 msgstr "Pronto. Diagnostica. Connetti. Proteggi."
-
-#~ msgid "Open a connection"
-#~ msgstr "Aprire una connessione"
 
 #~ msgid "Connections"
 #~ msgstr "Connessioni"

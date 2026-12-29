@@ -50,9 +50,8 @@ packaging/rpm/build.sh --wasteland   # vpn-doctor-0.3.0-1.wasteland.*.noarch.rpm
 
 `rpmbuild --with wasteland` makes Wasteland Terminal the default skin
 (`vpn_doctor/branding.py`) and replaces the app icon and the skin logo with a
-terminal image. That image (`assets/icons/vpn-doctor-terminal.png`) stays
-local: it is ignored by git and must not be published, since it resembles a
-game's trade dress. The build script turns it into icons with ImageMagick.
+terminal tile. The build script makes them from
+`assets/logo/vpn-doctor-terminal.svg`, an original drawing, with ImageMagick.
 
 Both builds are the same package name: installing one replaces the other
 (going back from the Wasteland build needs `dnf reinstall` or `dnf downgrade`
@@ -60,6 +59,10 @@ because its release sorts higher). A skin the user already chose in
 Preferences wins over the packaged default.
 
 ### Icons
+
+The tray icon is `src/vpn_doctor/ui/assets/tray/vpn-doctor-symbolic.svg`, the
+same for both builds. It must stay directly in that folder: trays ignore a
+`hicolor` tree that has no `index.theme`.
 
 The app icon and the default logo are made from `assets/icons/vpn-doctor.png`:
 

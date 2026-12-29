@@ -78,3 +78,4 @@ Implementation notes, validation and review notes for each sprint.
 - [ADR-0011 NetworkManager overlay](adr/0011-networkmanager-overlay.md)
 - [ADR-0012 Privileged helper](adr/0012-privileged-helper.md)
 - [ADR-0013 Approved gateways](adr/0013-approved-gateways.md)
+- [ADR-0014 Closing with active connections](adr/0014-closing-with-active-connections.md)

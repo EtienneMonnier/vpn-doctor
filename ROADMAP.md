@@ -132,13 +132,13 @@ Goals:
 
 ### Background mode and tray
 
-- Keep running in the background when the window closes while a VPN is
-  connected, with desktop notifications for state changes (connected,
-  dropped, conflict).
-- GNOME 46+: use the Background portal (shown in Quick Settings). Other
-  desktops and the AppIndicator extension: a StatusNotifierItem over D-Bus
-  (GTK 4 has no tray icon API).
-- Preference: "Reduce to the background when connected".
+Done: reduce to the tray (StatusNotifierItem) or disconnect when the window
+closes with active connections (ADR-0014). Remaining:
+
+- desktop notifications for state changes (connected, dropped, conflict);
+- the Background portal of GNOME (shown in Quick Settings), for desktops
+  without a tray;
+- a preference to skip the question.
 
 ### Translations
 

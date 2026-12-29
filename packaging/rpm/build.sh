@@ -2,9 +2,8 @@
 # Build the RPM from the current commit, in a private rpmbuild tree.
 #   packaging/rpm/build.sh              normal package
 #   packaging/rpm/build.sh --wasteland  Wasteland Terminal skin by default and
-#                                       a terminal app icon, made from the local
-#                                       image assets/icons/vpn-doctor-terminal.png
-#                                       (not in the repository)
+#                                       a terminal app icon, made from
+#                                       assets/logo/vpn-doctor-terminal.svg
 # Requires: rpm-build, pyproject-rpm-macros, python3-setuptools,
 #           desktop-file-utils, appstream, gettext (see BuildRequires in the spec),
 #           and ImageMagick for --wasteland.
@@ -20,15 +19,11 @@ git -C "$repo" archive --prefix="vpn-doctor-$version/" \
     -o "$topdir/SOURCES/vpn-doctor-$version.tar.gz" HEAD
 
 if [ "${1:-}" = "--wasteland" ]; then
-    image="$repo/assets/icons/vpn-doctor-terminal.png"
-    if [ ! -f "$image" ]; then
-        echo "Missing $image" >&2
-        exit 1
-    fi
+    image="$repo/assets/logo/vpn-doctor-terminal.svg"
     art=$(mktemp -d)
     trap 'rm -rf "$art"' EXIT
-    magick "$image" -trim +repage -resize 1024x1024 -gravity center \
-        -background none -extent 1024x1024 "$art/square.png"
+    # 768 dpi: the 128 px drawing becomes 1024 px.
+    magick -background none -density 768 "$image" -resize 1024x1024 "$art/square.png"
     for size in 16 24 32 48 64 128 256 512; do
         mkdir -p "$art/icons/hicolor/${size}x${size}/apps"
         magick "$art/square.png" -filter Lanczos -resize "${size}x${size}" -strip \
